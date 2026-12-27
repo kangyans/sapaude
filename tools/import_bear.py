@@ -90,6 +90,7 @@ SERIES_BLURBS = {
 # 影冊 entries added here rather than on Bear, newest first; they go before
 # Bear's cards (and drop out once Bear has a card with the same title).
 EXTRA_MOVIES = [
+    (' src="/assets/images/dc72ea256017f6f6.jpg" alt="Teach You a Lesson"', 'Teach You a Lesson', '★ 8.0/10'),   # 2026-12-27
     (' src="/assets/images/528f5feb95250a42.jpg" alt="Tantara"', 'Tantara', '★ 9.0/10'),   # 2026-12-27
 ]
 
