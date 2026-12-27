@@ -640,6 +640,43 @@ ul.blog-posts li a { text-decoration: none; }
     box-shadow: var(--shadow-lift);
 }
 
+/* 影冊 grid hover, made smooth when the pointer moves between posters:
+   - only transform and opacity animate (GPU-composited); the lifted shadow is
+     a layer under the poster that fades in, instead of animating box-shadow
+   - rising waits ~0.06s, so sweeping across the grid doesn't flicker every
+     poster; settling back is a little slower than rising, with no wait, so
+     the poster you leave eases down while the next one eases up */
+.movie-grid .movie-card { position: relative; }
+.movie-grid .movie-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    aspect-ratio: 2 / 3;
+    border-radius: 2px;
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.movie-grid .movie-card img {
+    position: relative;
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.movie-grid .movie-card:hover img,
+.movie-grid .movie-card:hover::before {
+    transform: translateY(-5px) scale(1.02);
+    transition: opacity 0.35s ease 0.06s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
+}
+.movie-grid .movie-card:hover img { box-shadow: 0 0 0 1px var(--rule); }
+.movie-grid .movie-card:hover::before { opacity: 1; }
+.movie-grid .movie-title { transition: color 0.3s ease; }
+.movie-grid .movie-card:hover .movie-title { color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+    .movie-grid .movie-card img, .movie-grid .movie-card::before { transition: none; }
+}
+
 .cover.placeholder {
     display: flex;
     align-items: center;
