@@ -87,6 +87,12 @@ SERIES_BLURBS = {
     '旅美札记': '遠方啊遠方，遠方',
 }
 
+# 影冊 entries added here rather than on Bear, newest first; they go before
+# Bear's cards (and drop out once Bear has a card with the same title).
+EXTRA_MOVIES = [
+    (' src="/assets/images/528f5feb95250a42.jpg" alt="Tantara"', 'Tantara', '★ 9.0/10'),   # 2026-12-27
+]
+
 # Hand edits made to generated pages, re-applied on every build so a
 # re-import never undoes them: (site path, regex, replacement).
 EDITS = [
@@ -395,6 +401,7 @@ def movie_grid(m):
         r'\s*<div class="movie-rating">(.*?)</div>', m, re.S)
     if not cards:
         return m
+    cards = [c for c in EXTRA_MOVIES if c[1] not in {t for _, t, _ in cards}] + cards
     def tile(a, t, r):
         # caption: title, and the score as a small seal (cinnabar from 9 up)
         x = re.search(r'(\d+(?:\.\d+)?)\s*/\s*10', r)
