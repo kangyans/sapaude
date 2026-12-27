@@ -672,7 +672,7 @@ ul.blog-posts li a { text-decoration: none; }
 }
 .movie-grid .movie-card:hover img,
 .movie-grid .movie-card:hover::before {
-    transform: translateY(-4px) scale(1.1);
+    transform: translateY(-4px) scale(1.15);
     transition: opacity 0.35s ease 0.06s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
 }
 .movie-grid .movie-card:hover img { box-shadow: 0 0 0 1px var(--rule); }
