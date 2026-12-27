@@ -1719,6 +1719,49 @@ p.tags {
 }
 .row-games .row-btn { bottom: 112px; }     /* the cover only, above the two-line captions */
 
+/* Hover: the cover magnifies the same way as the 影冊 posters — the cover
+   alone grows 1.1x up and out from its bottom edge (edge cards grow inward),
+   a ready-made shadow fades in under it, rising waits ~0.06s and settling is
+   slower with no wait, and the card stays on top until it has settled. */
+.row-games .row-track > .game-card,
+.row-games .row-track > .game-card:hover {
+    transform: none;
+    transition: z-index 0s linear 0.45s;
+}
+.row-games .row-track > .game-card:hover { z-index: 3; transition: z-index 0s; }
+.row-games .row-track > .game-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    aspect-ratio: 3 / 2;
+    border-radius: 6px;
+    box-shadow: var(--shadow-lift);
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: center bottom;
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.row-games .row-track > .game-card img {
+    position: relative;
+    transform-origin: center bottom;
+    will-change: transform;
+    transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.row-games .row-track > .edge-start img, .row-games .row-track > .edge-start::before { transform-origin: left bottom; }
+.row-games .row-track > .edge-end img,   .row-games .row-track > .edge-end::before   { transform-origin: right bottom; }
+.row-games .row-track > .game-card:hover img,
+.row-games .row-track > .game-card:hover::before {
+    transform: translateY(-4px) scale(1.1);
+    transition: opacity 0.35s ease 0.06s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
+}
+.row-games .row-track > .game-card:hover img { box-shadow: 0 0 0 1px var(--rule); }
+.row-games .row-track > .game-card:hover::before { opacity: 1; }
+.row-games .row-track .game-title { transition: color 0.3s ease; }
+.row-games .row-track > .game-card:hover .game-title { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+    .row-games .row-track > .game-card img, .row-games .row-track > .game-card::before { transition: none; }
+}
+
 @media (max-width: 800px) { .row-games .row-track { --per-view: 2.4; } }
 @media (max-width: 560px) {
     .row-games { margin-top: 30px; }
