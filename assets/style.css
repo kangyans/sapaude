@@ -646,7 +646,12 @@ ul.blog-posts li a { text-decoration: none; }
    - rising waits ~0.06s, so sweeping across the grid doesn't flicker every
      poster; settling back is a little slower than rising, with no wait, so
      the poster you leave eases down while the next one eases up */
-.movie-grid .movie-card { position: relative; }
+.movie-grid .movie-card {
+    position: relative;
+    z-index: 1;
+    transition: z-index 0s linear 0.45s;     /* stay on top until it has settled */
+}
+.movie-grid .movie-card:hover { z-index: 2; transition: z-index 0s; }
 .movie-grid .movie-card::before {
     content: "";
     position: absolute;
@@ -656,16 +661,18 @@ ul.blog-posts li a { text-decoration: none; }
     box-shadow: var(--shadow-lift);
     opacity: 0;
     pointer-events: none;
+    transform-origin: center bottom;
     transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .movie-grid .movie-card img {
     position: relative;
+    transform-origin: center bottom;         /* grows up and out, not over the title */
     will-change: transform;
     transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 .movie-grid .movie-card:hover img,
 .movie-grid .movie-card:hover::before {
-    transform: translateY(-5px) scale(1.02);
+    transform: translateY(-4px) scale(1.1);
     transition: opacity 0.35s ease 0.06s, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s;
 }
 .movie-grid .movie-card:hover img { box-shadow: 0 0 0 1px var(--rule); }
