@@ -684,6 +684,56 @@ ul.blog-posts li a { text-decoration: none; }
     .movie-grid .movie-card img, .movie-grid .movie-card::before { transition: none; }
 }
 
+/* 影冊 poster: framed print with a caption line under it — title on the
+   left (one line, 楷體 for Chinese), the score on the right as a small seal,
+   cinnabar for 9 and up, ink for the rest. */
+.movie-grid { gap: 34px 22px; }
+.movie-grid .movie-card img {
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px var(--rule-strong), 0 2px 6px rgba(60, 50, 30, 0.08);
+}
+.movie-grid .movie-card:hover img { box-shadow: 0 0 0 1px var(--rule-strong); }
+.movie-grid .movie-card::before { border-radius: 3px; }
+.movie-caption {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+}
+.movie-grid .movie-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-kai);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+    color: var(--heading);
+}
+.movie-score {
+    flex: none;
+    padding: 1px 4px 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    font-family: var(--font-num);
+    font-variant-numeric: tabular-nums lining-nums;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+.movie-score-top { border-color: var(--accent); color: var(--accent); }
+.movie-score-none { font-family: var(--font-kai); font-size: 0.72rem; letter-spacing: 0.1em; }
+@media (max-width: 560px) {
+    .movie-grid { gap: 26px 14px; }
+    .movie-grid .movie-title { font-size: 0.86rem; }
+    .movie-score { font-size: 0.72rem; }
+}
+
 .cover.placeholder {
     display: flex;
     align-items: center;

@@ -395,9 +395,20 @@ def movie_grid(m):
         r'\s*<div class="movie-rating">(.*?)</div>', m, re.S)
     if not cards:
         return m
-    tiles = '\n'.join(f'<div class="movie-card"><img {a.strip()} loading="lazy">'
-                      f'<div class="movie-title">{t.strip()}</div>'
-                      f'<div class="movie-rating">{r.strip()}</div></div>' for a, t, r in cards)
+    def tile(a, t, r):
+        # caption: title, and the score as a small seal (cinnabar from 9 up)
+        x = re.search(r'(\d+(?:\.\d+)?)\s*/\s*10', r)
+        if x:
+            top = ' movie-score-top' if float(x.group(1)) >= 9 else ''
+            score = (f'<span class="movie-score{top}" title="評分 {x.group(1)}/10">'
+                     f'{x.group(1)}</span>')
+        else:
+            score = '<span class="movie-score movie-score-none" title="未評分">未評</span>'
+        t = t.strip()
+        plain = html.escape(html.unescape(re.sub('<[^>]+>', '', t)), quote=True)
+        return (f'<div class="movie-card"><img {a.strip()} loading="lazy">'
+                f'<div class="movie-caption"><div class="movie-title" title="{plain}">{t}</div>{score}</div></div>')
+    tiles = '\n'.join(tile(a, t, r) for a, t, r in cards)
     return f'<p class="page-meta">共 {len(cards)} 部</p>\n<div class="movie-grid">\n{tiles}\n</div>'
 
 
