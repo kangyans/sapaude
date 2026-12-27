@@ -690,7 +690,7 @@ ul.blog-posts li a { text-decoration: none; }
 .movie-grid { gap: 34px 22px; }
 .movie-grid .movie-card img {
     border-radius: 3px;
-    box-shadow: 0 0 0 1px var(--rule-strong), 0 2px 6px rgba(60, 50, 30, 0.08);
+    box-shadow: 0 0 0 1px var(--rule-strong), 0 3px 10px rgba(60, 50, 30, 0.16);
 }
 .movie-grid .movie-card:hover img { box-shadow: 0 0 0 1px var(--rule-strong); }
 .movie-grid .movie-card::before { border-radius: 3px; }
