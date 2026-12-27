@@ -425,6 +425,23 @@ def game_rows(m):
     m = re.sub(pat, rep, m, flags=re.S)
     m = re.sub(r'\s*<hr>\s*', '\n', m)
     m = m.replace('<img ', '<img loading="lazy" ')
+
+    def card(x):
+        # same caption as 影冊: title on one line, score as a small seal
+        # (cinnabar from 4.5/5, the 9/10 of the movie scale)
+        img, t, r = x.group(1), x.group(2).strip(), x.group(3)
+        img = re.sub(r'\s+', ' ', img)
+        y = re.search(r'(\d+(?:\.\d+)?)\s*/\s*5', r)
+        if y:
+            top = ' movie-score-top' if float(y.group(1)) >= 4.5 else ''
+            score = f'<span class="movie-score{top}" title="評分 {y.group(1)}/5">{y.group(1)}</span>'
+        else:
+            score = '<span class="movie-score movie-score-none" title="未評分">未評</span>'
+        plain = html.escape(html.unescape(re.sub('<[^>]+>', '', t)), quote=True)
+        return (f'<div class="game-card">{img}<div class="movie-caption">'
+                f'<div class="game-title" title="{plain}">{t}</div>{score}</div></div>')
+    m = re.sub(r'<div class="game-card">\s*(<img[^>]*>)\s*<div class="game-title">(.*?)</div>'
+               r'\s*<div class="game-rating">(.*?)</div>\s*</div>', card, m, flags=re.S)
     return m
 
 
